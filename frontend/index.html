@@ -3,6 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07162b" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛅</text></svg>"
+    />
     <title>WeatherGPT</title>
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -16,7 +21,7 @@
         </p>
       </header>
 
-      <section class="search-panel" aria-labelledby="search-title">
+      <section class="panel search-panel" aria-labelledby="search-title">
         <h2 id="search-title">Choose a location</h2>
         <form id="weather-form">
           <label for="city-input">City name</label>
@@ -38,7 +43,7 @@
         Enter a city, then select Get weather.
       </p>
 
-      <section id="weather-card" class="weather-card" aria-labelledby="location-title">
+      <section id="weather-card" class="panel weather-card" aria-labelledby="location-title">
         <div>
           <p class="card-label">CURRENT WEATHER</p>
           <h2 id="location-title">Your weather will appear here</h2>
@@ -58,7 +63,7 @@
         </div>
       </section>
 
-      <section id="alerts-section" class="alerts-section" aria-labelledby="alerts-title">
+      <section id="alerts-section" class="panel alerts-section" aria-labelledby="alerts-title">
         <div class="section-heading">
           <div>
             <p class="card-label">WEATHER ALERTS</p>
@@ -66,11 +71,11 @@
           </div>
         </div>
         <div id="alerts-list" class="alerts-list">
-          <p class="no-alerts">No active weather alerts for this location.</p>
+          <p class="no-alerts">Search for a city to see active weather alerts.</p>
         </div>
       </section>
 
-      <section class="forecast-section" aria-labelledby="forecast-title">
+      <section class="panel forecast-section" aria-labelledby="forecast-title">
         <div class="section-heading">
           <div>
             <p class="card-label">UPCOMING DAYS</p>
@@ -83,7 +88,7 @@
         </div>
       </section>
 
-            <section class="chat-section" aria-labelledby="chat-title">
+            <section class="panel chat-section" aria-labelledby="chat-title">
         <div class="section-heading">
           <div>
             <p class="card-label">AI ASSISTANT</p>
@@ -94,7 +99,10 @@
         <div id="chat-messages" class="chat-messages" aria-live="polite">
           <div class="chat-message assistant-message">
             <strong>WeatherGPT</strong>
-            <p>Hi! Ask me anything.</p>
+            <p>
+              Hi! Ask me about today's weather, tomorrow's forecast, or any
+              active alerts.
+            </p>
           </div>
         </div>
 

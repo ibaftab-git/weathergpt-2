@@ -13,6 +13,29 @@ const sourceLabel = document.querySelector("#source-label");
 const forecastList = document.querySelector("#forecast-list");
 const alertsList = document.querySelector("#alerts-list");
 
+const CONDITION_EMOJIS = [
+  { match: "thunderstorm", icon: "⛈️" },
+  { match: "freezing", icon: "🌧️" },
+  { match: "snow", icon: "🌨️" },
+  { match: "drizzle", icon: "🌦️" },
+  { match: "rain", icon: "🌧️" },
+  { match: "shower", icon: "🌧️" },
+  { match: "fog", icon: "🌫️" },
+  { match: "clear", icon: "☀️" },
+  { match: "partly cloudy", icon: "⛅" },
+  { match: "cloud", icon: "☁️" }
+];
+
+const DEFAULT_CONDITION_EMOJI = "🌡️";
+
+function getConditionEmoji(condition) {
+  const text = String(condition || "").toLowerCase();
+
+  const found = CONDITION_EMOJIS.find((item) => text.includes(item.match));
+
+  return found ? found.icon : DEFAULT_CONDITION_EMOJI;
+}
+
 async function readJsonOrThrow(response, fallbackMessage) {
   try {
     return await response.json();
@@ -61,8 +84,13 @@ function createForecastCard(day) {
   temperature.className = "forecast-temperature";
   rainChance.className = "forecast-extra";
 
+  const conditionIcon = document.createElement("span");
+  conditionIcon.className = "condition-emoji";
+  conditionIcon.setAttribute("aria-hidden", "true");
+  conditionIcon.textContent = getConditionEmoji(day.condition);
+
   date.textContent = formatDate(day.date);
-  condition.textContent = day.condition;
+  condition.append(conditionIcon, ` ${day.condition}`);
   temperature.textContent = `${formatNumber(day.maxTemperatureC, "°")} / ${formatNumber(
     day.minTemperatureC,
     "°"
@@ -78,7 +106,13 @@ function renderWeather(weatherData) {
   const locationSuffix = location.state || location.country;
 
   locationTitle.textContent = `${location.city}, ${locationSuffix}`;
-  currentCondition.textContent = current.condition;
+  currentCondition.replaceChildren();
+
+  const currentIcon = document.createElement("span");
+  currentIcon.className = "condition-emoji condition-emoji-large";
+  currentIcon.setAttribute("aria-hidden", "true");
+  currentIcon.textContent = getConditionEmoji(current.condition);
+  currentCondition.append(currentIcon, ` ${current.condition}`);
   currentTemperature.textContent = formatNumber(current.temperatureC, "");
   feelsLike.textContent = formatNumber(current.feelsLikeC, " °C");
   humidity.textContent = formatNumber(current.humidityPercent, "%");
@@ -125,8 +159,14 @@ function renderAlerts(alerts) {
   });
 }
 
+function setStatus(element, text, isError) {
+  element.textContent = text;
+  element.classList.toggle("error", Boolean(isError));
+}
+
 async function loadWeather(city) {
-  statusMessage.textContent = `Loading live weather for ${city}...`;
+  setStatus(statusMessage, `Loading live weather for ${city}...`, false);
+  statusMessage.classList.add("loading");
   submitButton.disabled = true;
 
   try {
@@ -141,10 +181,11 @@ async function loadWeather(city) {
     }
 
     renderWeather(weatherData);
-    statusMessage.textContent = `Showing live weather for ${weatherData.location.city}.`;
+    setStatus(statusMessage, `Showing live weather for ${weatherData.location.city}.`, false);
   } catch (error) {
-    statusMessage.textContent = error.message;
+    setStatus(statusMessage, error.message, true);
   } finally {
+    statusMessage.classList.remove("loading");
     submitButton.disabled = false;
   }
 }
@@ -186,7 +227,8 @@ function addChatMessage(role, message) {
 }
 
 async function sendChatMessage(message, city) {
-  chatStatus.textContent = "WeatherGPT is thinking...";
+  setStatus(chatStatus, "WeatherGPT is thinking...", false);
+  chatStatus.classList.add("loading");
   chatSubmitButton.disabled = true;
   chatInput.disabled = true;
 
@@ -212,10 +254,11 @@ async function sendChatMessage(message, city) {
     }
 
     addChatMessage("assistant", chatData.answer);
-    chatStatus.textContent = "";
+    setStatus(chatStatus, "", false);
   } catch (error) {
-    chatStatus.textContent = error.message;
+    setStatus(chatStatus, error.message, true);
   } finally {
+    chatStatus.classList.remove("loading");
     chatSubmitButton.disabled = false;
     chatInput.disabled = false;
     chatInput.focus();
@@ -234,7 +277,7 @@ chatForm.addEventListener("submit", (event) => {
   const city = cityInput.value.trim();
 
   if (!city) {
-    chatStatus.textContent = "Please enter a city name first.";
+    setStatus(chatStatus, "Please enter a city name first.", true);
     return;
   }
 

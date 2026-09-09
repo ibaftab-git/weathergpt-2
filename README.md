@@ -4,4 +4,4 @@ Hackathon MVP for conversational weather forecasts, clear explanations, and link
 
 ## Status
 
-Milestones 1-14 complete: live weather data, frontend, grounded AI chat, weather alerts, assistant persona, and graceful error handling.
+Milestones 1-15 complete: live weather data, frontend, grounded AI chat, weather alerts, assistant persona, graceful error handling, and a polished responsive UI.
