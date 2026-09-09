@@ -77,8 +77,17 @@ function getWeatherCondition(weatherCode) {
 }
 
 function cleanWeatherData(location, rawWeatherData) {
-  const current = rawWeatherData.current;
-  const daily = rawWeatherData.daily;
+  const current = rawWeatherData?.current;
+  const daily = rawWeatherData?.daily;
+
+  if (
+    !current ||
+    !daily ||
+    !Array.isArray(daily.time) ||
+    daily.time.length === 0
+  ) {
+    throw new Error("Weather data returned in an unexpected format");
+  }
 
   const forecast = daily.time.map((date, index) => ({
     date,

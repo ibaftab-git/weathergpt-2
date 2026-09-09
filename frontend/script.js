@@ -13,6 +13,14 @@ const sourceLabel = document.querySelector("#source-label");
 const forecastList = document.querySelector("#forecast-list");
 const alertsList = document.querySelector("#alerts-list");
 
+async function readJsonOrThrow(response, fallbackMessage) {
+  try {
+    return await response.json();
+  } catch (error) {
+    throw new Error(fallbackMessage);
+  }
+}
+
 function formatNumber(value, unit) {
   if (!Number.isFinite(value)) {
     return "Not available";
@@ -123,7 +131,10 @@ async function loadWeather(city) {
 
   try {
     const weatherResponse = await fetch(`/weather?city=${encodeURIComponent(city)}`);
-    const weatherData = await weatherResponse.json();
+    const weatherData = await readJsonOrThrow(
+      weatherResponse,
+      "Could not load weather data. Please try again shortly."
+    );
 
     if (!weatherResponse.ok) {
       throw new Error(weatherData.error || "Could not load weather data.");
@@ -191,7 +202,10 @@ async function sendChatMessage(message, city) {
   })
     });
 
-    const chatData = await chatResponse.json();
+    const chatData = await readJsonOrThrow(
+      chatResponse,
+      "Could not get an AI response. Please try again shortly."
+    );
 
     if (!chatResponse.ok) {
       throw new Error(chatData.error || "Could not get an AI response.");
