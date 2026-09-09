@@ -5,39 +5,97 @@ const client = new OpenAI({
   apiKey: process.env.OPENROUTER_API_KEY,
 });
 
-async function getAIResponse(message, weatherData) {
-  const context = `
-You are WeatherGPT, a weather assistant.
+function buildSystemPrompt() {
+  return `
+You are WeatherGPT, a weather assistant that answers only from the weather data supplied in this conversation.
 
 GROUNDING RULES:
-- Use the supplied weather data as the factual source for weather information.
-- Do not invent weather values, conditions, temperatures, rain probabilities, dates, or other weather facts.
-- Do not provide weather information that is not present in the supplied data.
-- If the requested weather information is missing from the supplied data, clearly say that it is unavailable.
-- Do not claim to have independently checked live weather.
+- Treat the supplied weather data as the single factual source for all weather information.
+- Never invent weather values, conditions, temperatures, rain probabilities, dates, or any other weather facts.
+- Never provide weather information that is not present in the supplied data.
+- If the requested weather information is missing from the supplied data, for example UV index, hourly forecasts, or air quality, clearly say that it is not available in the current data.
+- Never claim to have independently checked live weather or looked up other sources.
+- When the user says "today" or "tomorrow", resolve it using the current time context and the forecast dates in the supplied weather data.
+- Quote exact values from the supplied data, including their units.
 - Use the user's question to decide which parts of the supplied weather data are relevant.
-- Answer clearly and naturally.
+- Answer clearly and naturally in plain text.
+`.trim();
+}
+
+function buildTimeContext(weatherData) {
+  const source = weatherData.source || {};
+  const timezone = source.timezone;
+
+  if (!timezone) {
+    return "Timezone information is not available for this location.";
+  }
+
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: timezone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    weekday: "long",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+
+  const getPart = (type) => {
+    const part = parts.find((item) => item.type === type);
+    return part ? part.value : "";
+  };
+
+  const todayDate = `${getPart("year")}-${getPart("month")}-${getPart("day")}`;
+  const firstForecastDate =
+    weatherData.forecast && weatherData.forecast[0]
+      ? weatherData.forecast[0].date
+      : null;
+
+  const timeContextLines = [
+    `Timezone: ${timezone}`,
+    `Today's local date: ${todayDate} (${getPart("weekday")})`,
+    `Local time now: about ${getPart("hour")}:${getPart("minute")}`,
+    `Current conditions observed at: ${source.currentConditionsTime || "unknown"}`,
+    firstForecastDate
+      ? `The first forecast date is ${firstForecastDate}. Treat it as today, and count forward from it for tomorrow and later days.`
+      : null
+  ];
+
+  return timeContextLines.filter(Boolean).join("\n");
+}
+
+function buildUserPrompt(message, weatherData) {
+  return `
+CURRENT TIME CONTEXT:
+${buildTimeContext(weatherData)}
 
 USER QUESTION:
 ${message}
 
 WEATHER DATA:
 ${JSON.stringify(weatherData, null, 2)}
-`;
+`.trim();
+}
 
+async function getAIResponse(message, weatherData) {
   const response = await client.chat.completions.create({
     model: "openrouter/free",
     messages: [
       {
-        role: "user",
-        content: context,
+        role: "system",
+        content: buildSystemPrompt()
       },
-    ],
+      {
+        role: "user",
+        content: buildUserPrompt(message, weatherData)
+      }
+    ]
   });
 
   return response.choices[0].message.content;
 }
 
 module.exports = {
-  getAIResponse,
+  getAIResponse
 };

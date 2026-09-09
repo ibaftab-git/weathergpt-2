@@ -93,7 +93,8 @@ const weatherData = cleanWeatherData(location, rawWeatherData);
 const selectedWeatherData = {
   location: weatherData.location,
   current: weatherData.current,
-  forecast: weatherData.forecast
+  forecast: weatherData.forecast,
+  source: weatherData.source
 };
 
 const answer = await getAIResponse(message, selectedWeatherData);
