@@ -11,6 +11,7 @@ const windSpeed = document.querySelector("#wind-speed");
 const visibility = document.querySelector("#visibility");
 const sourceLabel = document.querySelector("#source-label");
 const forecastList = document.querySelector("#forecast-list");
+const alertsList = document.querySelector("#alerts-list");
 
 function formatNumber(value, unit) {
   if (!Number.isFinite(value)) {
@@ -80,6 +81,39 @@ function renderWeather(weatherData) {
   forecastList.replaceChildren();
   forecast.forEach((day) => {
     forecastList.append(createForecastCard(day));
+  });
+
+  renderAlerts(weatherData.alerts);
+}
+
+function createAlertCard(alert) {
+  const card = document.createElement("article");
+  const title = document.createElement("p");
+  const message = document.createElement("p");
+
+  card.className = `alert-card alert-${alert.severity}`;
+  title.className = "alert-title";
+  message.className = "alert-message";
+
+  title.textContent = `${alert.severity === "warning" ? "⚠️" : "ℹ️"} ${alert.title}`;
+  message.textContent = alert.message;
+
+  card.append(title, message);
+  return card;
+}
+
+function renderAlerts(alerts) {
+  if (!Array.isArray(alerts) || alerts.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "no-alerts";
+    emptyMessage.textContent = "No active weather alerts for this location.";
+    alertsList.replaceChildren(emptyMessage);
+    return;
+  }
+
+  alertsList.replaceChildren();
+  alerts.forEach((alert) => {
+    alertsList.append(createAlertCard(alert));
   });
 }
 

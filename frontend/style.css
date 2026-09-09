@@ -346,3 +346,57 @@ footer {
     max-width: 95%;
   }
 }
+
+.alerts-section {
+  margin-top: 24px;
+  padding: 28px;
+  border: 1px solid #ffffff1f;
+  border-radius: 20px;
+  background: #0d2440de;
+  box-shadow: 0 20px 50px #0000002b;
+}
+
+.alerts-list {
+  display: grid;
+  gap: 12px;
+}
+
+.no-alerts {
+  margin: 0;
+  color: #b4c9dc;
+}
+
+.alert-card {
+  padding: 16px;
+  border-left: 4px solid transparent;
+  border-radius: 14px;
+}
+
+.alert-warning {
+  border-left-color: #ff9f43;
+  background: #2b1d0f;
+}
+
+.alert-watch {
+  border-left-color: #78ded4;
+  background: #0f2b33;
+}
+
+.alert-title {
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.alert-warning .alert-title {
+  color: #ffc46b;
+}
+
+.alert-watch .alert-title {
+  color: #78ded4;
+}
+
+.alert-message {
+  margin: 0;
+  color: #d7e6f4;
+  line-height: 1.5;
+}

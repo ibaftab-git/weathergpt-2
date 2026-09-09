@@ -10,6 +10,7 @@ const {
 
 
 const { getAIResponse } = require("./services/aiService");
+const { generateAlerts } = require("./services/alertService");
 
 
 const app = express();
@@ -44,6 +45,7 @@ app.get("/weather", async (request, response) => {
 
     const rawWeatherData = await getRawWeather(location);
     const cleanedWeatherData = cleanWeatherData(location, rawWeatherData);
+    cleanedWeatherData.alerts = generateAlerts(cleanedWeatherData);
 
     return response.json(cleanedWeatherData);
   } catch (error) {
@@ -94,7 +96,8 @@ const selectedWeatherData = {
   location: weatherData.location,
   current: weatherData.current,
   forecast: weatherData.forecast,
-  source: weatherData.source
+  source: weatherData.source,
+  alerts: generateAlerts(weatherData)
 };
 
 const answer = await getAIResponse(message, selectedWeatherData);
