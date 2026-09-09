@@ -21,7 +21,7 @@ static frontend, so it deploys to Render with no architecture changes.
    - Build command: `npm install`
    - Start command: `npm start`
 5. Add the environment variable:
-   - `OPENROUTER_API_KEY` = your OpenRouter key (stored as a Render secret;
+   - `GROQ_API_KEY` = your Groq API key (stored as a Render secret;
      never in git, never in the frontend)
 6. Deploy. Render injects `PORT` automatically; the app reads
    `process.env.PORT` and serves over public HTTPS.
@@ -33,7 +33,7 @@ static frontend, so it deploys to Render with no architecture changes.
   health-check endpoint).
 - `GET /weather?city=Delhi` should return live weather with alerts.
 - `POST /chat` with a question should return a grounded AI answer.
-- Confirm the browser network tab never exposes `OPENROUTER_API_KEY`.
+- Confirm the browser network tab never exposes `GROQ_API_KEY`.
 
 Rollback: use the Render dashboard "Roll back" action to redeploy the
 previous commit, or `git revert` and push.

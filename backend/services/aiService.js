@@ -1,8 +1,8 @@
 const OpenAI = require("openai");
 
 const client = new OpenAI({
-  baseURL: "https://openrouter.ai/api/v1",
-  apiKey: process.env.OPENROUTER_API_KEY,
+  baseURL: "https://api.groq.com/openai/v1",
+  apiKey: process.env.GROQ_API_KEY,
 });
 
 function buildSystemPrompt() {
@@ -95,7 +95,7 @@ ${JSON.stringify(weatherData, null, 2)}
 
 async function getAIResponse(message, weatherData) {
   const response = await client.chat.completions.create({
-    model: "openrouter/free",
+    model: "openai/gpt-oss-120b",
     messages: [
       {
         role: "system",

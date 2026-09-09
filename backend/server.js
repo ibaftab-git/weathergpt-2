@@ -8,10 +8,10 @@ if (fs.existsSync(envFilePath)) {
   loadEnvFile(envFilePath);
 }
 
-if (!process.env.OPENROUTER_API_KEY) {
-  console.error("WeatherGPT could not start: OPENROUTER_API_KEY is missing or empty.");
+if (!process.env.GROQ_API_KEY) {
+  console.error("WeatherGPT could not start: GROQ_API_KEY is missing or empty.");
   console.error("Create a .env file in the project root containing:");
-  console.error("OPENROUTER_API_KEY=your_key_here");
+  console.error("GROQ_API_KEY=your_key_here");
   process.exit(1);
 }
 
