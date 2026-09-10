@@ -1,6 +1,9 @@
 const GEOCODING_API_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const FORECAST_API_URL = "https://api.open-meteo.com/v1/forecast";
 
+const WEATHER_CACHE_TTL_MS = 5 * 60 * 1000;
+const weatherCache = new Map();
+
 const WEATHER_CONDITIONS = {
   0: "Clear sky",
   1: "Mainly clear",
@@ -42,6 +45,24 @@ async function fetchJson(url, errorMessage) {
   return apiResponse.json();
 }
 
+function weatherCacheKey(location) {
+  return `${location.latitude},${location.longitude}`;
+}
+
+function getWeatherCacheEntry(location) {
+  const entry = weatherCache.get(weatherCacheKey(location));
+  if (!entry) return null;
+  if (Date.now() - entry.timestamp > WEATHER_CACHE_TTL_MS) {
+    weatherCache.delete(weatherCacheKey(location));
+    return null;
+  }
+  return entry.data;
+}
+
+function setWeatherCacheEntry(location, data) {
+  weatherCache.set(weatherCacheKey(location), { data, timestamp: Date.now() });
+}
+
 async function findLocation(city) {
   const searchParameters = new URLSearchParams({
     name: city,
@@ -57,6 +78,13 @@ async function findLocation(city) {
 }
 
 async function getRawWeather(location) {
+  const cached = getWeatherCacheEntry(location);
+  if (cached) {
+    console.log("Weather cache hit");
+    return cached;
+  }
+
+  console.log("Weather cache miss");
   const forecastParameters = new URLSearchParams({
     latitude: String(location.latitude),
     longitude: String(location.longitude),
@@ -69,7 +97,10 @@ async function getRawWeather(location) {
   });
 
   const url = `${FORECAST_API_URL}?${forecastParameters.toString()}`;
-  return fetchJson(url, "Could not retrieve live weather data.");
+  const rawData = await fetchJson(url, "Could not retrieve live weather data.");
+
+  setWeatherCacheEntry(location, rawData);
+  return rawData;
 }
 
 function getWeatherCondition(weatherCode) {
