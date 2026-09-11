@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07162b" />
+    <meta name="theme-color" content="#0a0f1d" />
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛅</text></svg>"
@@ -17,7 +17,8 @@
         <p class="eyebrow">WEATHER INFORMATION, EXPLAINED CLEARLY</p>
         <h1>WeatherGPT</h1>
         <p class="hero-description">
-          Search a city to see current weather and a seven-day forecast.
+          Search a city to see current conditions, active alerts, and a
+          seven-day forecast.
         </p>
       </header>
 
@@ -44,7 +45,7 @@
       </p>
 
       <section id="weather-card" class="panel weather-card" aria-labelledby="location-title">
-        <div>
+        <div class="current-primary">
           <p class="card-label">CURRENT WEATHER</p>
           <h2 id="location-title">Your weather will appear here</h2>
           <p id="current-condition" class="condition">Waiting for a city search</p>
@@ -63,32 +64,7 @@
         </div>
       </section>
 
-      <section id="alerts-section" class="panel alerts-section" aria-labelledby="alerts-title">
-        <div class="section-heading">
-          <div>
-            <p class="card-label">WEATHER ALERTS</p>
-            <h2 id="alerts-title">Active alerts</h2>
-          </div>
-        </div>
-        <div id="alerts-list" class="alerts-list">
-          <p class="no-alerts">Search for a city to see active weather alerts.</p>
-        </div>
-      </section>
-
-      <section class="panel forecast-section" aria-labelledby="forecast-title">
-        <div class="section-heading">
-          <div>
-            <p class="card-label">UPCOMING DAYS</p>
-            <h2 id="forecast-title">Seven-day forecast</h2>
-          </div>
-          <p id="source-label" class="source-label">Source will appear after search</p>
-        </div>
-        <div id="forecast-list" class="forecast-list">
-          <p class="empty-forecast">Forecast data will appear here after your search.</p>
-        </div>
-      </section>
-
-            <section class="panel chat-section" aria-labelledby="chat-title">
+      <section id="chat-section" class="panel chat-section" aria-labelledby="chat-title">
         <div class="section-heading">
           <div>
             <p class="card-label">AI ASSISTANT</p>
@@ -118,6 +94,31 @@
         </form>
 
         <p id="chat-status" class="chat-status" aria-live="polite"></p>
+      </section>
+
+      <section id="alerts-section" class="panel alerts-section" aria-labelledby="alerts-title">
+        <div class="section-heading">
+          <div>
+            <p class="card-label">WEATHER ALERTS</p>
+            <h2 id="alerts-title">Active alerts</h2>
+          </div>
+        </div>
+        <div id="alerts-list" class="alerts-list">
+          <p class="no-alerts">Search for a city to see active weather alerts.</p>
+        </div>
+      </section>
+
+      <section class="panel forecast-section" aria-labelledby="forecast-title">
+        <div class="section-heading">
+          <div>
+            <p class="card-label">UPCOMING DAYS</p>
+            <h2 id="forecast-title">Seven-day forecast</h2>
+          </div>
+          <p id="source-label" class="source-label">Source will appear after search</p>
+        </div>
+        <div id="forecast-list" class="forecast-list">
+          <p class="empty-forecast">Forecast data will appear here after your search.</p>
+        </div>
       </section>
 
       <footer>
