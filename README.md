@@ -20,9 +20,11 @@ static frontend, so it deploys to Render with no architecture changes.
    - Runtime: **Node**
    - Build command: `npm install`
    - Start command: `npm start`
-5. Add the environment variable:
+5. Add the environment variables:
    - `GROQ_API_KEY` = your Groq API key (stored as a Render secret;
      never in git, never in the frontend)
+   - `WEATHERAPI_API_KEY` = your WeatherAPI.com API key (stored as a
+     Render secret; never in git, never in the frontend)
 6. Deploy. Render injects `PORT` automatically; the app reads
    `process.env.PORT` and serves over public HTTPS.
 

@@ -15,6 +15,13 @@ if (!process.env.GROQ_API_KEY) {
   process.exit(1);
 }
 
+if (!process.env.WEATHERAPI_API_KEY) {
+  console.error("WeatherGPT could not start: WEATHERAPI_API_KEY is missing or empty.");
+  console.error("Create a .env file in the project root containing:");
+  console.error("WEATHERAPI_API_KEY=your_key_here");
+  process.exit(1);
+}
+
 const express = require("express");
 const {
   findLocation,
