@@ -39,23 +39,7 @@ async function fetchJson(url, errorMessage) {
   const apiResponse = await fetch(url);
 
   if (!apiResponse.ok) {
-    let reason = "";
-
-    try {
-      const errorBody = await apiResponse.clone().json();
-
-      if (errorBody && typeof errorBody.reason === "string") {
-        reason = ` ${errorBody.reason}`;
-      }
-    } catch {
-      // Response body was not valid JSON or could not be parsed.
-    }
-
-    const reasonPart = reason ? ` Reason: ${reason.trim()}` : "";
-    const detail = `Status: ${apiResponse.status}.${reasonPart}`;
-
-    console.error(`Open-Meteo request failed. ${detail}`);
-    throw new Error(`${errorMessage} ${detail}`);
+    throw new Error(`${errorMessage} Status: ${apiResponse.status}`);
   }
 
   return apiResponse.json();
